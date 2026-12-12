@@ -1,0 +1,4 @@
+.env
+agent
+/step2_read_file/secret-file.txt
+/step4_edit_file/example.txt
