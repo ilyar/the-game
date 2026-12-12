@@ -1,0 +1,13 @@
+{"turn": 1, "kind": "model_call"}
+{"turn": 1, "kind": "tool_call", "tool": "bash"}
+{"turn": 1, "kind": "tool_result", "tool": "bash", "exit_code": 0}
+{"turn": 2, "kind": "model_call"}
+{"turn": 2, "kind": "tool_call", "tool": "bash"}
+{"turn": 2, "kind": "tool_result", "tool": "bash", "exit_code": 0}
+{"turn": 3, "kind": "model_call"}
+{"turn": 3, "kind": "tool_call", "tool": "bash"}
+{"turn": 3, "kind": "tool_result", "tool": "bash", "exit_code": 0}
+{"turn": 4, "kind": "model_call"}
+{"turn": 4, "kind": "assistant"}
+{"turn": 4, "kind": "tool_call", "tool": "bash"}
+{"turn": 4, "kind": "tool_result", "tool": "bash", "exit_code": 0}
