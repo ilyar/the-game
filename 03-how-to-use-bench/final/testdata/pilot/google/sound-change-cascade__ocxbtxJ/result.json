@@ -1,0 +1,23 @@
+{
+  "id": "d9047bc0-9d14-42d0-a35b-d25f1d9c56af",
+  "task_name": "terminal-bench/sound-change-cascade",
+  "task_checksum": "a08c55241e888831ff0b64c91515bba79aa873f974782946f357825b223bb465",
+  "agent_execution": {
+    "started_at": "2026-12-12T04:13:55.789504Z",
+    "finished_at": "2026-12-12T04:14:55.802639Z"
+  },
+  "verifier_result": {
+    "rewards": {
+      "reward": 0.0
+    }
+  },
+  "exception_info": {
+    "exception_type": "AgentTimeoutError"
+  },
+  "config": {
+    "agent": {
+      "model_name": "openai/qwen3.5:4b"
+    },
+    "agent_timeout_multiplier": 0.0020833333333333333
+  }
+}

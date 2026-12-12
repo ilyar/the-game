@@ -1,0 +1,10 @@
+/terminal-agent
+/jobs/
+/.venv/
+/terminal-bench/
+
+/freehand-agent
+!/testdata/pilot/*/
+!/testdata/pilot/*/*/
+!/testdata/pilot/*/*/result.json
+!/testdata/pilot/metrics.jsonl
