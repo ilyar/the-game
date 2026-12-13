@@ -11,7 +11,7 @@ A technical handbook for understanding what attention computes, why the equation
 By the end of this handbook, you should be able to look at
 
 $$
-\operatorname{Attention}(Q,K,V)=\operatorname{softmax}\left(\frac{QK^\top}{\sqrt{d_k}}\right)V
+\mathrm{Attention}(Q,K,V)=\mathrm{softmax}\left(\frac{QK^\top}{\sqrt{d_k}}\right)V
 $$
 
 and explain every object and operation in it: where Q, K, and V come from; what each element of $QK^\top$ means; why the scores are scaled; how masks change the allowed connections; why softmax is applied row-wise; and why multiplying by V produces a new representation for every query position.
@@ -103,7 +103,7 @@ This language is more precise than common personifications such as “the query 
 For many queries at once, attention becomes matrix computation:
 
 $$
-S=QK^\top,\quad A=\operatorname{softmax}(S/\sqrt{d_k}),\quad O=AV.
+S=QK^\top,\quad A=\mathrm{softmax}(S/\sqrt{d_k}),\quad O=AV.
 $$
 
 The next pages unpack each object and its shape.
@@ -228,13 +228,13 @@ has mean zero and variance $d_{k}$. As $d_{k}$ grows, unscaled dot products can 
 A short derivation under those assumptions is
 
 $$
-\operatorname{Var}(q^\top k)=\sum_{r=1}^{d_k}\operatorname{Var}(q_r k_r)=d_k,
+\mathrm{Var}(q^\top k)=\sum_{r=1}^{d_k}\mathrm{Var}(q_r k_r)=d_k,
 $$
 
 so
 
 $$
-\operatorname{Var}\left(\frac{q^\top k}{\sqrt{d_k}}\right)\approx 1.
+\mathrm{Var}\left(\frac{q^\top k}{\sqrt{d_k}}\right)\approx 1.
 $$
 
 > **Important.** This derivation is a motivation, not a claim that learned query/key components in a trained Transformer are always independent, zero-mean, unit-variance random variables. The paper explicitly presents those assumptions as an illustration of why dot products can grow with dimension.
@@ -254,7 +254,7 @@ $$
 Then
 
 $$
-A=\operatorname{softmax}\left(\frac{QK^\top}{\sqrt{d_k}}+M\right).
+A=\mathrm{softmax}\left(\frac{QK^\top}{\sqrt{d_k}}+M\right).
 $$
 
 Because $e^{-\infty}=0$, masked entries receive zero probability after softmax.
@@ -467,13 +467,13 @@ If the target/query sequence has length L and the source has length S, the score
 A single attention head produces one learned compatibility-and-aggregation pattern. Multi-head attention performs several attention operations in parallel using different learned projections, concatenates the resulting head outputs, and applies an output projection. The Transformer defines
 
 $$
-\operatorname{MHA}(Q,K,V)=\operatorname{Concat}(\mathrm{head}_1,\ldots,\mathrm{head}_H)W^O,
+\mathrm{MHA}(Q,K,V)=\mathrm{Concat}(\mathrm{head}_1,\ldots,\mathrm{head}_H)W^O,
 $$
 
 where
 
 $$
-\mathrm{head}_h=\operatorname{Attention}(QW_h^Q,KW_h^K,VW_h^V).
+\mathrm{head}_h=\mathrm{Attention}(QW_h^Q,KW_h^K,VW_h^V).
 $$
 
 [3]
@@ -524,7 +524,7 @@ Second, a causal mask itself introduces directional order constraints, but it do
 An autoregressive language model factorizes a token sequence as
 
 $$
-p(x_{1:T})=\prod_{t=1}^T p(x_t\mid x_{<t}).
+p(x_{1:T})=\prod_{t=1}^T p(x_t\mid x_{1:t-1}).
 $$
 
 When training a decoder-only Transformer on a full sequence, the model can process many positions in parallel because a causal mask prevents representation at position t from using future tokens. The masked self-attention at each layer enforces the allowed dependency pattern. [3]
